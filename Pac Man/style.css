@@ -1,0 +1,62 @@
+:root {
+    --neon-blue: #00f2ff;
+    --neon-yellow: #ffff00;
+    --dark-bg: #020205;
+}
+
+body, html { 
+    margin: 0; padding: 0; width: 100vw; height: 100vh; 
+    background-color: var(--dark-bg); overflow: hidden; 
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.scanlines {
+    position: fixed; inset: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+    background-size: 100% 4px; pointer-events: none; z-index: 30;
+}
+
+#ui {
+    position: absolute; top: 0; width: 100%; display: flex;
+    justify-content: space-between; padding: 30px 60px;
+    box-sizing: border-box; z-index: 10;
+}
+
+.stat-box { border-left: 3px solid var(--neon-blue); padding-left: 15px; display: flex; flex-direction: column; }
+.stat-box .label { color: var(--neon-blue); font-size: 0.8rem; font-weight: bold; letter-spacing: 1px; }
+.stat-box .value { color: #fff; font-size: 2rem; font-weight: bold; text-shadow: 0 0 10px var(--neon-blue); }
+
+.abort-btn {
+    background: none; border: 1px solid #ff3333; color: #ff3333;
+    cursor: pointer; padding: 10px 20px; font-weight: bold; transition: 0.3s;
+    font-family: monospace;
+}
+.abort-btn:hover { background: #ff3333; color: #000; box-shadow: 0 0 15px #ff3333; }
+
+.screen {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.92);
+    display: flex; align-items: center; justify-content: center; z-index: 20;
+    backdrop-filter: blur(8px);
+}
+
+.cyber-panel, .glass-panel {
+    background: rgba(10, 10, 20, 0.9); border: 2px solid var(--neon-blue);
+    padding: 60px; text-align: center; box-shadow: 0 0 40px rgba(0, 242, 255, 0.2);
+    border-radius: 10px;
+}
+
+.logo { font-size: 5rem; color: var(--neon-yellow); margin: 0; letter-spacing: 10px; text-shadow: 0 0 20px var(--neon-yellow); font-family: monospace; }
+.separator { height: 2px; background: var(--neon-blue); margin: 25px 0; opacity: 0.4; }
+
+.start-btn {
+    padding: 18px 45px; background: var(--neon-yellow); border: none;
+    font-weight: 900; cursor: pointer; font-size: 1.2rem; transition: 0.3s;
+    border-radius: 5px; text-transform: uppercase;
+}
+.start-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--neon-yellow); }
+
+.danger { border-color: #ff3333; box-shadow: 0 0 40px rgba(255, 51, 51, 0.2); }
+.status-msg { color: #ff3333; font-size: 3rem; margin-top: 0; font-weight: 900; }
+.final-score { color: #fff; margin-bottom: 25px; font-size: 1.3rem; }
+canvas { display: block; image-rendering: pixelated; }

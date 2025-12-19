@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAC-MAN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    
+    <div id="ui">
+        <div class="stat-box">
+            <span class="label">LEVEL</span>
+            <span id="level" class="value">1</span>
+        </div>
+        <div class="stat-box">
+            <span class="label">SCORE</span>
+            <span id="score" class="value">0</span>
+        </div>
+        <button class="abort-btn" onclick="location.reload()">QUIT GAME</button>
+    </div>
+
+    <div id="overlay" class="screen">
+        <div class="cyber-panel">
+            <h1 class="logo">PAC-MAN</h1>
+            <div class="separator"></div>
+            <p style="color: var(--neon-blue); letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 20px;">READY TO PLAY?</p>
+            <button class="start-btn" onclick="startGame()">START GAME</button>
+        </div>
+    </div>
+
+    <div id="gameOver" class="screen" style="display: none;">
+        <div class="glass-panel danger">
+            <h2 class="status-msg">GAME OVER</h2>
+            <div class="final-score">YOUR FINAL SCORE: <span id="finalScore">0</span></div>
+            <button class="start-btn" onclick="location.reload()">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    <script src="game.js"></script>
+</body>
+</html>
